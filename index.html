@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cocoa Cloud by Xara — Artisanal Bakery & Dessert Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Aesthetic Dynamic Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="dot-pattern"></div>
+    <span class="orb orb-sage"></span>
+    <span class="orb orb-pink"></span>
+    <span class="orb orb-cocoa"></span>
+  </div>
+
+  <!-- Top Announcement -->
+  <div class="top-bar">
+    <div class="container">
+      Freshly baked daily • Same-day chilled delivery on orders placed before 4 PM
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-row">
+      <a href="#" class="brand">
+        <img src="images/logo-cocoa-cloud.png" alt="Cocoa Cloud by Xara logo" class="brand-logo" />
+        <span class="brand-text">Cocoa Cloud <em>by Xara</em></span>
+      </a>
+
+      <div class="nav-actions">
+        <label class="search-box" aria-label="Search desserts">
+          <input type="search" id="searchInput" placeholder="Search cakes, brownies, tarts..." />
+        </label>
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Open shopping cart">
+          Cart <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Small-Batch Patisserie</span>
+        <h1>Soft crumbs, bright fruit &amp; <em>cloud-light</em> cocoa.</h1>
+        <p class="hero-copy">
+          Handcrafted brownies, fruit tarts, choco-chip banana bread, cupcakes, and 1 Kg celebration cakes—baked fresh for cravings that can't wait.
+        </p>
+        <div class="hero-cta">
+          <a href="#shop" class="btn primary">Order Now</a>
+          <button type="button" class="btn ghost" id="browseCakesBtn">Browse 1 Kg Cakes</button>
+        </div>
+      </div>
+
+      <aside class="hero-highlight">
+        <div class="hero-brand-row">
+          <div class="logo-ring">
+            <img src="images/logo-cocoa-cloud.png" alt="Cocoa Cloud by Xara" class="hero-logo-preview" />
+          </div>
+          <div>
+            <span class="badge">Signature Bake</span>
+            <h3>Chocolate Flavour Cake (1 Kg)</h3>
+          </div>
+        </div>
+        <p>Rich cocoa layers with silky finish. Edible print cake also available on request.</p>
+        <div class="price-line">
+          <div>
+            <strong>৳1,800</strong>
+            <span class="unit-note">1 Kg Whole</span>
+          </div>
+          <button type="button" class="btn primary hero-add-btn" id="heroAddCakeBtn">Add to Cart</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Shop Section -->
+  <main class="shop" id="shop">
+    <div class="container">
+      <div class="shop-head">
+        <div>
+          <span class="eyebrow">Menu &amp; Pricing</span>
+          <h2>Today's Bakehouse Selection</h2>
+        </div>
+
+        <div class="filters" id="categoryFilters" role="tablist" aria-label="Dessert categories">
+          <button type="button" class="filter-btn active" data-category="all">All</button>
+          <button type="button" class="filter-btn" data-category="cupcakes">Cupcakes</button>
+          <button type="button" class="filter-btn" data-category="brownies">Brownies</button>
+          <button type="button" class="filter-btn" data-category="tarts">Fruit Tarts</button>
+          <button type="button" class="filter-btn" data-category="bread">Banana Bread</button>
+          <button type="button" class="filter-btn" data-category="cakes">Whole Cakes</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </main>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h3>Your Pastry Box</h3>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="drawer-items" id="cartItems"></div>
+
+    <div class="drawer-foot">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">৳0</strong>
+      </div>
+      <div class="summary-row muted">
+        <span>Chilled Delivery</span>
+        <span id="cartDelivery">৳0</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <strong id="cartTotal">৳0</strong>
+      </div>
+      <button type="button" class="btn primary full" id="openCheckoutBtn" disabled>Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="checkoutTitle">Checkout</h3>
+        <button type="button" class="icon-btn" id="closeCheckoutBtn" aria-label="Close checkout">&times;</button>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <label>
+          Full Name
+          <input type="text" name="customerName" required placeholder="Your full name" />
+        </label>
+        <label>
+          Phone (BD 11 digits)
+          <input
+            type="tel"
+            name="phone"
+            id="phoneInput"
+            required
+            inputmode="numeric"
+            maxlength="11"
+            pattern="01[3-9][0-9]{8}"
+            placeholder="01XXXXXXXXX"
+          />
+          <small class="field-error" id="phoneError" hidden></small>
+        </label>
+        <label>
+          Delivery Address
+          <textarea name="address" rows="2" required placeholder="House, Road, Area"></textarea>
+        </label>
+        <label>
+          Payment Method
+          <select name="payment">
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="bKash / Nagad">bKash / Nagad</option>
+          </select>
+        </label>
+        <div class="checkout-total-bar">
+          <span>Order Total</span>
+          <strong id="checkoutTotal">৳0</strong>
+        </div>
+        <button type="submit" class="btn primary full" id="placeOrderBtn">Place Order</button>
+      </form>
+
+      <div class="order-success" id="orderSuccess" hidden>
+        <h4>Order Confirmed!</h4>
+        <p id="orderSummaryText"></p>
+        <button type="button" class="btn ghost full" id="doneOrderBtn">Back to Store</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logo Preview Modal -->
+  <div class="modal-backdrop" id="logoModal" role="dialog" aria-modal="true" aria-label="Logo preview">
+    <div class="logo-modal-card">
+      <button type="button" class="icon-btn logo-close-btn" id="closeLogoBtn" aria-label="Close logo preview">&times;</button>
+      <img src="images/logo-cocoa-cloud.png" alt="Cocoa Cloud by Xara full logo" class="logo-modal-img" />
+      <p>Cocoa Cloud by Xara</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-row">
+      <p><strong>Cocoa Cloud by Xara</strong> — Handcrafted Bakery &amp; Desserts</p>
+      <p>Freshly baked daily • Chilled delivery across Dhaka</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
